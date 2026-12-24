@@ -10,7 +10,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- بارگذاری فونت فارسی وزیرمتن -->
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- استایل‌های اختصاصی: متغیرهای تم، انیمیشن‌ها، قاب موبایل دسکتاپ -->
+    <!-- استایل‌های اختصاصی: متغیرهای تم، کانتینر، انیمیشن‌ها و چیدمان ریسپانسیو -->
     <link rel="stylesheet" href="styles.css">
     <!-- منطق برنامه (State، ذخیره‌سازی، رندر، تعاملات) -->
     <script src="app.js" defer></script>
@@ -29,24 +29,11 @@
         })();
     </script>
 
-<div class="device">
-    <div class="device-screen">
+<div class="app-shell">
 
-        <!-- نوار وضعیت: فقط داخل قاب موبایل در دسکتاپ نمایش داده می‌شود -->
-        <div class="device-status" aria-hidden="true">
-            <span class="device-island"></span>
-            <span class="device-time" id="device-time">۸:۵۳</span>
-            <span class="device-icons">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17h2.4v4H3zM8.2 13h2.4v8H8.2zM13.4 9h2.4v12h-2.4zM18.6 5H21v16h-2.4z"/></svg>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.6a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6zM12 13.6c1.9 0 3.62.75 4.88 1.97l-1.42 1.42A4.98 4.98 0 0012 15.6c-1.33 0-2.54.52-3.44 1.37l-1.42-1.42A6.98 6.98 0 0112 13.6zM12 8.6c3.04 0 5.8 1.2 7.85 3.15l-1.42 1.42A8.98 8.98 0 0012 10.6a8.98 8.98 0 00-6.43 2.69l-1.42-1.42A10.98 10.98 0 0112 8.6z"/></svg>
-                <svg class="w-6 h-4" viewBox="0 0 28 14" fill="none" stroke="currentColor"><rect x="1" y="1" width="22" height="12" rx="3.5" stroke-width="1.2" opacity=".45"/><rect x="3" y="3" width="15" height="8" rx="1.8" fill="currentColor" stroke="none"/><path d="M25 4.6v4.8a2.3 2.3 0 000-4.8z" fill="currentColor" stroke="none" opacity=".45"/></svg>
-            </span>
-        </div>
-
-        <div class="app-shell">
-
-    <!-- نوار انتخاب تم سبز -->
-    <div class="bg-gray-900 text-white px-3 py-2 flex items-center justify-between text-[11px] z-40">
+    <!-- نوار انتخاب تم سبز: تمام‌عرض، با محتوای وسط‌چین -->
+    <div class="bg-gray-900 text-white text-[11px] z-40">
+      <div class="theme-bar-inner px-3 py-2 flex items-center justify-between">
         <span class="font-medium text-gray-300 shrink-0">انتخاب تم سبز:</span>
         <div class="theme-chips flex items-center gap-1.5 min-w-0" role="group" aria-label="انتخاب تم رنگی">
             <button type="button" data-action="theme" data-theme-name="emerald" aria-pressed="true" class="theme-chip flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-600 text-white font-semibold transition">
@@ -68,9 +55,8 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>یشمی
             </button>
         </div>
+      </div>
     </div>
-
-    <div class="app-viewport" id="app-viewport">
 
     <!-- ==================== صفحه ۱: خانه (Home) ==================== -->
     <div id="screen-home" class="screen active">
@@ -145,7 +131,7 @@
 
         <!-- دسته‌بندی‌ها (۴ کارت در یک ردیف) — با کلیک، رستوران‌ها بر اساس دسته فیلتر می‌شوند -->
         <div class="px-4 mb-5">
-            <div class="grid grid-cols-4 gap-3 text-center">
+            <div class="category-grid grid grid-cols-4 gap-3 text-center">
                 <!-- پیتزا -->
                 <div class="flex flex-col items-center gap-2 cursor-pointer card-tap" role="button" tabindex="0" data-action="category" data-category="pizza" aria-pressed="false">
                     <div data-hook="box" class="w-full aspect-square bg-gray-50 rounded-2xl flex items-center justify-center border border-gray-100 text-4xl shadow-sm transition">
@@ -437,10 +423,8 @@
         </form>
     </div>
 
-    </div><!-- /app-viewport -->
-
     <!-- ==================== نوار ناوبری پایین (شناور) ==================== -->
-    <nav id="bottom-nav" aria-label="ناوبری اصلی" class="fixed lg:absolute bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] bg-white rounded-full bottom-nav-shadow border border-gray-100 px-3 py-1.5 flex items-center justify-around z-40">
+    <nav id="bottom-nav" aria-label="ناوبری اصلی" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] bg-white rounded-full bottom-nav-shadow border border-gray-100 px-3 py-1.5 flex items-center justify-around z-40">
         <!-- تب خانه -->
         <button type="button" id="nav-home" data-action="nav" data-page="home" aria-current="page" class="flex-1 flex flex-col items-center justify-center py-1.5 px-2 rounded-full transition theme-bg-light theme-text">
             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -470,7 +454,7 @@
     </nav>
 
     <!-- ==================== باتم‌شیت انتخاب و ذخیره آدرس ==================== -->
-    <div id="address-sheet" class="bottom-sheet-backdrop fixed lg:absolute inset-0 bg-black/40 z-50 flex items-end justify-center">
+    <div id="address-sheet" class="bottom-sheet-backdrop fixed inset-0 bg-black/40 z-50 flex items-end justify-center">
         <div id="address-sheet-panel" class="bottom-sheet-panel bg-white w-full max-w-[430px] rounded-t-3xl p-5 pb-7 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="address-sheet-title" tabindex="-1">
             <div class="w-12 h-1.5 bg-gray-200 rounded-full mx-auto mb-4"></div>
             <div class="flex items-center justify-between mb-4">
@@ -526,12 +510,10 @@
     </div>
 
     <!-- پیام اعلان (جایگزین alert) -->
-    <div id="toast" role="status" aria-live="polite" class="fixed lg:absolute top-6 left-1/2 -translate-x-1/2 max-w-[calc(100%-32px)] bg-gray-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-[60]">
+    <div id="toast" role="status" aria-live="polite" class="fixed top-6 left-1/2 -translate-x-1/2 max-w-[calc(100%-32px)] bg-gray-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-[60]">
     </div>
 
-        </div><!-- /app-shell -->
-    </div><!-- /device-screen -->
-</div><!-- /device -->
+</div><!-- /app-shell -->
 
 </body>
 </html>

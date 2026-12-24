@@ -223,7 +223,6 @@
         const byId = id => document.getElementById(id);
         const all = selector => Array.from(document.querySelectorAll(selector));
 
-        el.viewport = byId('app-viewport');
         el.themeChips = all('[data-action="theme"]');
         el.themeChipsWrap = document.querySelector('.theme-chips');
         el.categoryButtons = all('[data-action="category"]');
@@ -269,7 +268,6 @@
         el.newAddrDetail = byId('new-addr-detail');
 
         el.toast = byId('toast');
-        el.deviceTime = byId('device-time');
     }
 
     /**
@@ -516,7 +514,6 @@
 
     function scrollToTop() {
         window.scrollTo(0, 0);
-        el.viewport.scrollTo(0, 0);
     }
 
     /**
@@ -768,16 +765,6 @@
 
     /* ---------- ۱۰) شروع برنامه ---------- */
 
-    /** ساعت نوار وضعیت قاب دسکتاپ */
-    function startClock() {
-        const render = () => {
-            const now = new Date();
-            el.deviceTime.textContent = toFaDigits(now.getHours()) + ':' + toFaDigits(String(now.getMinutes()).padStart(2, '0'));
-        };
-        render();
-        setInterval(render, 15000);
-    }
-
     function init() {
         cacheDom();
         loadPersisted();
@@ -793,7 +780,6 @@
         renderUserInfoForm();
         renderNav();
         bindEvents();
-        startClock();
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

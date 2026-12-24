@@ -2,11 +2,11 @@
    سفارش غذا — استایل‌های اختصاصی
    --------------------------------------------------------------------------
    ۱) متغیرهای تم رنگ سبز
-   ۲) پایه و پوسته اپلیکیشن
+   ۲) پایه، پوسته و کانتینر
    ۳) کلاس‌های کمکی تم
    ۴) صفحات، تعامل و انیمیشن‌ها
-   ۵) باتم‌شیت آدرس
-   ۶) قاب موبایل در دسکتاپ (عرض ≥ 1024px)
+   ۵) چیدمان ریسپانسیو (تبلت و دسکتاپ)
+   ۶) باتم‌شیت آدرس
    ۷) دسترس‌پذیری
    ========================================================================== */
 
@@ -67,36 +67,44 @@
     --profile-bg: linear-gradient(90deg, #f0fdf4 0%, #d1fae5 55%, rgba(52, 211, 153, 0.4) 100%);
 }
 
-/* ---------- ۲) پایه و پوسته اپلیکیشن ---------- */
+/* ---------- ۲) پایه، پوسته و کانتینر ---------- */
+:root {
+    --container: 1120px;       /* حداکثر عرض محتوای صفحه در نمایشگرهای بزرگ */
+    --container-narrow: 640px; /* عرض ستون صفحات سفارش، حساب و اطلاعات کاربری */
+}
 body {
     font-family: 'Vazirmatn', sans-serif;
-    background-color: #f3f4f6;
+    background-color: #ffffff;
     margin: 0;
     padding: 0;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
 }
-/* کانتینر موبایل برای نمایش دقیق و تمیز در دسکتاپ و موبایل */
+/* پوسته اپلیکیشن: تمام‌عرض؛ محتوا در کانتینر وسط‌چین */
 .app-shell {
-    max-width: 430px;
     min-height: 100vh;
     min-height: 100dvh;
-    margin: 0 auto;
     background-color: #ffffff;
-    position: relative;
-    box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
 }
-/* ناحیه محتوا و قاب: زیر 1024px هیچ نقشی در چیدمان ندارند (اسکرول سند، مثل پروتوتایپ) */
-.app-viewport,
-.device,
-.device-screen {
-    display: contents;
+/* هر بخش صفحه داخل کانتینر وسط‌چین قرار می‌گیرد (در موبایل هم‌عرض صفحه است) */
+.screen > * {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
 }
-.device-status {
-    display: none;
+/* صفحات سفارش، حساب و اطلاعات کاربری در ستون باریک‌تر */
+#screen-orders > *,
+#screen-account > *,
+#screen-userinfo > * {
+    max-width: var(--container-narrow);
+}
+/* نوار تم: تمام‌عرض، با محتوای وسط‌چین */
+.theme-bar-inner {
+    max-width: var(--container);
+    margin-inline: auto;
 }
 
 /* ---------- ۳) کلاس‌های کمکی تم ---------- */
@@ -149,7 +157,7 @@ body {
     transform: scale(0.98);
     transition: transform 0.1s;
 }
-/* ردیف چیپ‌های تم: اسکرول افقی بدون اسکرول‌بار */
+/* ردیف چیپ‌های تم: اسکرول افقی بدون اسکرول‌بار (در موبایل) */
 .theme-chips {
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -171,7 +179,38 @@ body {
     .step-short { display: inline; }
 }
 
-/* ---------- ۵) باتم‌شیت آدرس ---------- */
+/* ---------- ۵) چیدمان ریسپانسیو (تبلت و دسکتاپ) ---------- */
+@media (min-width: 768px) {
+    /* نوار تم: برچسب و چیپ‌ها به‌صورت یک گروه در وسط صفحه */
+    .app-shell .theme-bar-inner {
+        justify-content: center;
+        gap: 12px;
+    }
+    /* دسته‌بندی‌ها: مربع‌های هم‌اندازه (حداکثر ۱۷۶px) در وسط صفحه؛ آیکون و برچسب متناسب با باکس بزرگ‌تر */
+    .screen .category-grid {
+        grid-template-columns: repeat(4, minmax(0, 176px));
+        justify-content: center;
+    }
+    .screen .category-grid [data-hook="box"] {
+        font-size: 4rem;
+    }
+    .screen .category-grid [data-hook="label"] {
+        font-size: 1rem;
+    }
+    /* لیست رستوران‌ها: دو ستون */
+    #restaurant-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (min-width: 1024px) {
+    /* لیست رستوران‌ها: سه ستون */
+    #restaurant-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ---------- ۶) باتم‌شیت آدرس ---------- */
 .bottom-sheet-backdrop {
     opacity: 0;
     pointer-events: none;
@@ -202,123 +241,6 @@ body {
 }
 .bottom-sheet-backdrop.open .bottom-sheet-panel {
     transform: translateY(0);
-}
-
-/* ---------- ۶) قاب موبایل در دسکتاپ ---------- */
-@media (min-width: 1024px) {
-    body {
-        min-height: 100vh;
-        min-height: 100dvh;
-        display: flex;
-        padding: 24px;
-        background-color: #f3f4f6;
-        /* پس‌زمینه‌ای ملایم که با تم عوض می‌شود */
-        background-image:
-            radial-gradient(ellipse 62% 55% at 10% 0%, color-mix(in srgb, var(--primary-border) 65%, transparent) 0%, transparent 70%),
-            radial-gradient(ellipse 55% 50% at 92% 100%, color-mix(in srgb, var(--accent) 24%, transparent) 0%, transparent 70%);
-        background-attachment: fixed;
-    }
-    /* بدنه گوشی */
-    .device {
-        display: flex;
-        position: relative;
-        margin: auto;
-        padding: 12px;
-        border-radius: 60px;
-        background: linear-gradient(155deg, #34363e 0%, #14151a 42%, #0b0c10 72%, #1d1e24 100%);
-        box-shadow:
-            inset 0 0 0 1.5px rgba(255, 255, 255, 0.10),
-            inset 0 1px 1px rgba(255, 255, 255, 0.16),
-            0 0 0 1px rgba(0, 0, 0, 0.6),
-            0 40px 80px -24px rgba(17, 24, 39, 0.50),
-            0 18px 30px -18px rgba(17, 24, 39, 0.35);
-    }
-    /* دکمه‌های کناری (بی‌صدا و ولوم) */
-    .device::before,
-    .device::after {
-        content: "";
-        position: absolute;
-        left: -2.5px;
-        width: 3px;
-        border-radius: 3px 0 0 3px;
-        background: linear-gradient(90deg, #2b2c33, #1a1b20);
-    }
-    .device::before { top: 168px; height: 54px; }
-    .device::after { top: 244px; height: 92px; }
-
-    /* صفحه نمایش */
-    .device-screen {
-        display: flex;
-        flex-direction: column;
-        position: relative;
-        width: 430px;
-        height: min(900px, calc(100vh - 72px));
-        height: min(900px, calc(100dvh - 72px));
-        min-height: 600px;
-        border-radius: 48px;
-        overflow: hidden;
-        overflow: clip; /* فقط برش می‌زند و خودش ظرف اسکرول نیست */
-        background-color: #ffffff;
-    }
-
-    /* نوار وضعیت */
-    .device-status {
-        display: flex;
-        position: relative;
-        z-index: 5;
-        flex-shrink: 0;
-        align-items: center;
-        justify-content: space-between;
-        height: 48px;
-        padding-inline: 30px;
-        background-color: #111827;
-        color: #ffffff;
-    }
-    .device-island {
-        position: absolute;
-        top: 12px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 110px;
-        height: 30px;
-        border-radius: 9999px;
-        background: #000000;
-    }
-    .device-time {
-        font-size: 14px;
-        font-weight: 600;
-        line-height: 1;
-    }
-    .device-icons {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-    }
-
-    /* اپلیکیشن: ارتفاع ثابت صفحه و اسکرول داخلی ناحیه محتوا */
-    .app-shell {
-        width: 100%;
-        max-width: none;
-        height: 100%;
-        min-height: 0;
-        box-shadow: none;
-        /* در قاب، برش و اسکرول بر عهده device-screen و app-viewport است؛
-           خودِ پوسته نباید اسکرول‌بار بسازد (پنل بسته‌شده باتم‌شیت زیرِ لبه قرار می‌گیرد) */
-        overflow: visible;
-    }
-    .app-viewport {
-        display: flex;
-        flex-direction: column;
-        flex: 1 1 0%;
-        min-height: 0;
-        overflow-x: hidden;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        scrollbar-width: none;
-    }
-    .app-viewport::-webkit-scrollbar {
-        display: none;
-    }
 }
 
 /* ---------- ۷) دسترس‌پذیری ---------- */
