@@ -1,6 +1,7 @@
 # Automatic deployment of this project to GitHub Pages.
 # Runs on every push to the main branch. This project has no build step: the files are published as they are.
-# GitHub Pages is enabled automatically on the first successful run.
+# Note: GitHub Pages must be enabled once in Settings > Pages with "Source" set to "GitHub Actions".
+# Otherwise the deployment fails with "Failed to create deployment (status: 404)".
 
 name: Deploy to GitHub Pages
 
@@ -29,13 +30,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Upload site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: .
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
