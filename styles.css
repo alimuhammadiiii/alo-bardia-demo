@@ -1,0 +1,334 @@
+/* ==========================================================================
+   سفارش غذا — استایل‌های اختصاصی
+   --------------------------------------------------------------------------
+   ۱) متغیرهای تم رنگ سبز
+   ۲) پایه و پوسته اپلیکیشن
+   ۳) کلاس‌های کمکی تم
+   ۴) صفحات، تعامل و انیمیشن‌ها
+   ۵) باتم‌شیت آدرس
+   ۶) قاب موبایل در دسکتاپ (عرض ≥ 1024px)
+   ۷) دسترس‌پذیری
+   ========================================================================== */
+
+/* ---------- ۱) متغیرهای تم رنگ سبز - پیش‌فرض: زمردی (Emerald) ---------- */
+:root, [data-theme="emerald"] {
+    --primary: #059669;
+    --primary-hover: #047857;
+    --primary-light: #ecfdf5;
+    --primary-border: #a7f3d0;
+    --accent: #10b981;
+    --banner-bg: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #f0fdf4 100%);
+    --profile-bg: linear-gradient(90deg, #f0fdf4 0%, #d1fae5 60%, #a7f3d0 100%);
+}
+[data-theme="mint"] {
+    --primary: #0d9488;
+    --primary-hover: #0f766e;
+    --primary-light: #f0fdfa;
+    --primary-border: #99f6e4;
+    --accent: #14b8a6;
+    --banner-bg: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 50%, #e6fffa 100%);
+    --profile-bg: linear-gradient(90deg, #f0fdfa 0%, #ccfbf1 60%, #99f6e4 100%);
+}
+[data-theme="olive"] {
+    --primary: #65a30d;
+    --primary-hover: #4d7c0f;
+    --primary-light: #f7fee7;
+    --primary-border: #d9f99d;
+    --accent: #84cc16;
+    --banner-bg: linear-gradient(135deg, #f7fee7 0%, #ecfccb 50%, #fefce8 100%);
+    --profile-bg: linear-gradient(90deg, #fefce8 0%, #ecfccb 60%, #d9f99d 100%);
+}
+[data-theme="forest"] {
+    --primary: #166534;
+    --primary-hover: #14532d;
+    --primary-light: #f0fdf4;
+    --primary-border: #86efac;
+    --accent: #22c55e;
+    --banner-bg: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #bbf7d0 100%);
+    --profile-bg: linear-gradient(90deg, #f0fdf4 0%, #dcfce7 60%, #86efac 100%);
+}
+/* تم‌های جدید */
+[data-theme="lime"] {
+    --primary: #15803d;
+    --primary-hover: #166534;
+    --primary-light: #f0fdf4;
+    --primary-border: #bbf7d0;
+    --accent: #4ade80;
+    --banner-bg: linear-gradient(135deg, #f0fdf4 0%, #bbf7d0 50%, #f0fdf4 100%);
+    --profile-bg: linear-gradient(90deg, #f0fdf4 0%, #dcfce7 55%, rgba(74, 222, 128, 0.45) 100%);
+}
+[data-theme="jade"] {
+    --primary: #065f46;
+    --primary-hover: #064e3b;
+    --primary-light: #ecfdf5;
+    --primary-border: #a7f3d0;
+    --accent: #34d399;
+    --banner-bg: linear-gradient(135deg, #ecfdf5 0%, #a7f3d0 50%, #f0fdf4 100%);
+    --profile-bg: linear-gradient(90deg, #f0fdf4 0%, #d1fae5 55%, rgba(52, 211, 153, 0.4) 100%);
+}
+
+/* ---------- ۲) پایه و پوسته اپلیکیشن ---------- */
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background-color: #f3f4f6;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+/* کانتینر موبایل برای نمایش دقیق و تمیز در دسکتاپ و موبایل */
+.app-shell {
+    max-width: 430px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    background-color: #ffffff;
+    position: relative;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+/* ناحیه محتوا و قاب: زیر 1024px هیچ نقشی در چیدمان ندارند (اسکرول سند، مثل پروتوتایپ) */
+.app-viewport,
+.device,
+.device-screen {
+    display: contents;
+}
+.device-status {
+    display: none;
+}
+
+/* ---------- ۳) کلاس‌های کمکی تم ---------- */
+/* گرادیانت بنر و کارت پروفایل با متغیرهای تم */
+.promo-gradient {
+    background: var(--banner-bg);
+    border-color: var(--primary-border) !important;
+}
+.profile-gradient {
+    background: var(--profile-bg);
+    border-color: var(--primary-border) !important;
+}
+.theme-text { color: var(--primary) !important; }
+.theme-bg { background-color: var(--primary) !important; }
+.theme-bg-light { background-color: var(--primary-light) !important; }
+.theme-border { border-color: var(--primary-border) !important; }
+.theme-dot { background-color: var(--primary) !important; }
+
+/* ---------- ۴) صفحات، تعامل و انیمیشن‌ها ---------- */
+/* سایه نرم نوار پایین */
+.bottom-nav-shadow {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+/* انیمیشن نرم تغییر صفحات */
+.screen {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    padding-bottom: 100px;
+    animation: fadeIn 0.2s ease-out;
+}
+.screen.active {
+    display: flex;
+}
+/* خروج صفحه: محو کوتاه، پیش از نمایش صفحه جدید */
+.screen.leaving {
+    pointer-events: none;
+    animation: fadeOut 0.12s ease-in forwards;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-4px); }
+}
+/* دکمه انتخابی */
+.card-tap:active {
+    transform: scale(0.98);
+    transition: transform 0.1s;
+}
+/* ردیف چیپ‌های تم: اسکرول افقی بدون اسکرول‌بار */
+.theme-chips {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+.theme-chips::-webkit-scrollbar {
+    display: none;
+}
+.theme-chip {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+/* برچسب مراحل سفارش: عرض برچسب‌های کامل ≈ ۳۲۴px است؛ در صفحه‌های باریک‌تر از ۴۲۰px متن کوتاه نمایش داده می‌شود */
+.step-short {
+    display: none;
+}
+@media (max-width: 419.98px) {
+    .step-full { display: none; }
+    .step-short { display: inline; }
+}
+
+/* ---------- ۵) باتم‌شیت آدرس ---------- */
+.bottom-sheet-backdrop {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+.bottom-sheet-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    transition: opacity 0.25s ease, visibility 0s linear 0s;
+}
+.bottom-sheet-panel {
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    /* اگر آدرس‌ها زیاد شد، خود پنل اسکرول می‌کند و از صفحه بیرون نمی‌زند */
+    max-height: 85vh;
+    max-height: 85dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+.bottom-sheet-panel::-webkit-scrollbar {
+    display: none;
+}
+.bottom-sheet-panel:focus {
+    outline: none;
+}
+.bottom-sheet-backdrop.open .bottom-sheet-panel {
+    transform: translateY(0);
+}
+
+/* ---------- ۶) قاب موبایل در دسکتاپ ---------- */
+@media (min-width: 1024px) {
+    body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        padding: 24px;
+        background-color: #f3f4f6;
+        /* پس‌زمینه‌ای ملایم که با تم عوض می‌شود */
+        background-image:
+            radial-gradient(ellipse 62% 55% at 10% 0%, color-mix(in srgb, var(--primary-border) 65%, transparent) 0%, transparent 70%),
+            radial-gradient(ellipse 55% 50% at 92% 100%, color-mix(in srgb, var(--accent) 24%, transparent) 0%, transparent 70%);
+        background-attachment: fixed;
+    }
+    /* بدنه گوشی */
+    .device {
+        display: flex;
+        position: relative;
+        margin: auto;
+        padding: 12px;
+        border-radius: 60px;
+        background: linear-gradient(155deg, #34363e 0%, #14151a 42%, #0b0c10 72%, #1d1e24 100%);
+        box-shadow:
+            inset 0 0 0 1.5px rgba(255, 255, 255, 0.10),
+            inset 0 1px 1px rgba(255, 255, 255, 0.16),
+            0 0 0 1px rgba(0, 0, 0, 0.6),
+            0 40px 80px -24px rgba(17, 24, 39, 0.50),
+            0 18px 30px -18px rgba(17, 24, 39, 0.35);
+    }
+    /* دکمه‌های کناری (بی‌صدا و ولوم) */
+    .device::before,
+    .device::after {
+        content: "";
+        position: absolute;
+        left: -2.5px;
+        width: 3px;
+        border-radius: 3px 0 0 3px;
+        background: linear-gradient(90deg, #2b2c33, #1a1b20);
+    }
+    .device::before { top: 168px; height: 54px; }
+    .device::after { top: 244px; height: 92px; }
+
+    /* صفحه نمایش */
+    .device-screen {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        width: 430px;
+        height: min(900px, calc(100vh - 72px));
+        height: min(900px, calc(100dvh - 72px));
+        min-height: 600px;
+        border-radius: 48px;
+        overflow: hidden;
+        overflow: clip; /* فقط برش می‌زند و خودش ظرف اسکرول نیست */
+        background-color: #ffffff;
+    }
+
+    /* نوار وضعیت */
+    .device-status {
+        display: flex;
+        position: relative;
+        z-index: 5;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: space-between;
+        height: 48px;
+        padding-inline: 30px;
+        background-color: #111827;
+        color: #ffffff;
+    }
+    .device-island {
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 110px;
+        height: 30px;
+        border-radius: 9999px;
+        background: #000000;
+    }
+    .device-time {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1;
+    }
+    .device-icons {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    /* اپلیکیشن: ارتفاع ثابت صفحه و اسکرول داخلی ناحیه محتوا */
+    .app-shell {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        min-height: 0;
+        box-shadow: none;
+        /* در قاب، برش و اسکرول بر عهده device-screen و app-viewport است؛
+           خودِ پوسته نباید اسکرول‌بار بسازد (پنل بسته‌شده باتم‌شیت زیرِ لبه قرار می‌گیرد) */
+        overflow: visible;
+    }
+    .app-viewport {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 0%;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: none;
+    }
+    .app-viewport::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* ---------- ۷) دسترس‌پذیری ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .screen,
+    .screen.leaving {
+        animation: none;
+    }
+    .bottom-sheet-backdrop,
+    .bottom-sheet-panel {
+        transition-duration: 0.01ms;
+    }
+}

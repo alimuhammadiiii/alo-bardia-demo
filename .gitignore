@@ -1,0 +1,24 @@
+# سیستم‌عامل
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ویرایشگرها
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# لاگ و فایل‌های موقت
+*.log
+npm-debug.log*
+*.tmp
+
+# وابستگی‌ها و خروجی بیلد (این دمو به آن‌ها نیاز ندارد)
+node_modules/
+dist/
+build/
+
+# فایل‌های محلی و کلیدها
+.env
+.env.*

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="تصویر غذا">
+  <rect width="240" height="240" fill="#f3f4f6"/>
+  <circle cx="120" cy="120" r="64" fill="#e5e7eb"/>
+  <circle cx="120" cy="120" r="48" fill="#f9fafb"/>
+  <circle cx="120" cy="120" r="24" fill="#e5e7eb"/>
+  <g fill="none" stroke="#9ca3af" stroke-width="4" stroke-linecap="round">
+    <path d="M58 88v26M50 88v16M66 88v16M50 104c0 8 16 8 16 0"/>
+    <path d="M58 114v38"/>
+    <path d="M182 86c-6 0-10 12-10 26s4 18 10 18M182 86v44M182 130v22"/>
+  </g>
+</svg>

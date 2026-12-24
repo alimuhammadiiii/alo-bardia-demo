@@ -1,0 +1,10 @@
+# پایان خط یکدست در همه سیستم‌عامل‌ها (LF در ریپو و در working tree)
+* text=auto eol=lf
+
+# فایل‌های باینری
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary

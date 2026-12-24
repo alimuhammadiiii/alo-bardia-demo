@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <!-- maximum-scale=1 فقط از زوم خودکار هنگام فوکوس روی فیلدها جلوگیری می‌کند (تجربه شبیه اپ) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>سفارش غذا - رابط کاربری</title>
+    <meta name="description" content="دموی تعاملی اپلیکیشن سفارش غذا: رابط کاربری فارسی، شش تم رنگی و طراحی ریسپانسیو با HTML، Tailwind CSS و Vanilla JavaScript">
+    <!-- بارگذاری Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- بارگذاری فونت فارسی وزیرمتن -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- استایل‌های اختصاصی: متغیرهای تم، انیمیشن‌ها، قاب موبایل دسکتاپ -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- منطق برنامه (State، ذخیره‌سازی، رندر، تعاملات) -->
+    <script src="app.js" defer></script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>">
+</head>
+<body data-theme="emerald">
+    <!-- بازیابی تم ذخیره‌شده قبل از رندر محتوا (جلوگیری از فلش رنگ پس از Refresh) -->
+    <script>
+        (function () {
+            try {
+                var saved = JSON.parse(localStorage.getItem('food-app-demo:v1') || 'null');
+                if (saved && typeof saved.theme === 'string' && /^[a-z-]{2,20}$/.test(saved.theme)) {
+                    document.body.setAttribute('data-theme', saved.theme);
+                }
+            } catch (e) { /* localStorage در دسترس نیست؛ تم پیش‌فرض باقی می‌ماند */ }
+        })();
+    </script>
+
+<div class="device">
+    <div class="device-screen">
+
+        <!-- نوار وضعیت: فقط داخل قاب موبایل در دسکتاپ نمایش داده می‌شود -->
+        <div class="device-status" aria-hidden="true">
+            <span class="device-island"></span>
+            <span class="device-time" id="device-time">۸:۵۳</span>
+            <span class="device-icons">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17h2.4v4H3zM8.2 13h2.4v8H8.2zM13.4 9h2.4v12h-2.4zM18.6 5H21v16h-2.4z"/></svg>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.6a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6zM12 13.6c1.9 0 3.62.75 4.88 1.97l-1.42 1.42A4.98 4.98 0 0012 15.6c-1.33 0-2.54.52-3.44 1.37l-1.42-1.42A6.98 6.98 0 0112 13.6zM12 8.6c3.04 0 5.8 1.2 7.85 3.15l-1.42 1.42A8.98 8.98 0 0012 10.6a8.98 8.98 0 00-6.43 2.69l-1.42-1.42A10.98 10.98 0 0112 8.6z"/></svg>
+                <svg class="w-6 h-4" viewBox="0 0 28 14" fill="none" stroke="currentColor"><rect x="1" y="1" width="22" height="12" rx="3.5" stroke-width="1.2" opacity=".45"/><rect x="3" y="3" width="15" height="8" rx="1.8" fill="currentColor" stroke="none"/><path d="M25 4.6v4.8a2.3 2.3 0 000-4.8z" fill="currentColor" stroke="none" opacity=".45"/></svg>
+            </span>
+        </div>
+
+        <div class="app-shell">
+
+    <!-- نوار انتخاب تم سبز -->
+    <div class="bg-gray-900 text-white px-3 py-2 flex items-center justify-between text-[11px] z-40">
+        <span class="font-medium text-gray-300 shrink-0">انتخاب تم سبز:</span>
+        <div class="theme-chips flex items-center gap-1.5 min-w-0" role="group" aria-label="انتخاب تم رنگی">
+            <button type="button" data-action="theme" data-theme-name="emerald" aria-pressed="true" class="theme-chip flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-600 text-white font-semibold transition">
+                <span class="w-2 h-2 rounded-full bg-emerald-200"></span>زمردی
+            </button>
+            <button type="button" data-action="theme" data-theme-name="mint" aria-pressed="false" class="theme-chip flex items-center gap-1 px-2 py-1 rounded-full bg-gray-800 text-gray-300 hover:bg-gray-700 transition">
+                <span class="w-2 h-2 rounded-full bg-teal-400"></span>نعنایی
+            </button>
+            <button type="button" data-action="theme" data-theme-name="olive" aria-pressed="false" class="theme-chip flex items-center gap-1 px-2 py-1 rounded-full bg-gray-800 text-gray-300 hover:bg-gray-700 transition">
+                <span class="w-2 h-2 rounded-full bg-lime-400"></span>زیتونی
+            </button>
+            <button type="button" data-action="theme" data-theme-name="forest" aria-pressed="false" class="theme-chip flex items-center gap-1 px-2 py-1 rounded-full bg-gray-800 text-gray-300 hover:bg-gray-700 transition">
+                <span class="w-2 h-2 rounded-full bg-green-700"></span>جنگلی
+            </button>
+            <button type="button" data-action="theme" data-theme-name="lime" aria-pressed="false" class="theme-chip flex items-center gap-1 px-2 py-1 rounded-full bg-gray-800 text-gray-300 hover:bg-gray-700 transition">
+                <span class="w-2 h-2 rounded-full bg-green-400"></span>لیمویی
+            </button>
+            <button type="button" data-action="theme" data-theme-name="jade" aria-pressed="false" class="theme-chip flex items-center gap-1 px-2 py-1 rounded-full bg-gray-800 text-gray-300 hover:bg-gray-700 transition">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>یشمی
+            </button>
+        </div>
+    </div>
+
+    <div class="app-viewport" id="app-viewport">
+
+    <!-- ==================== صفحه ۱: خانه (Home) ==================== -->
+    <div id="screen-home" class="screen active">
+        <!-- هدر بالا -->
+        <header class="px-4 pt-4 pb-2 flex items-center justify-between">
+            <!-- دکمه بازگشت (سمت راست در RTL) -->
+            <button type="button" data-action="back-home" class="p-2 rounded-full hover:bg-gray-100 card-tap" aria-label="بازگشت">
+                <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                </svg>
+            </button>
+
+            <!-- انتخابگر محله/آدرس (بازکننده باتم‌شیت) -->
+            <button type="button" id="address-selector" data-action="open-address-sheet" aria-haspopup="dialog" aria-expanded="false" aria-controls="address-sheet" class="flex items-center gap-1.5 theme-bg-light border theme-border hover:opacity-90 px-4 py-1.5 rounded-full text-sm font-semibold theme-text card-tap transition max-w-[60%]">
+                <svg class="w-4 h-4 theme-text shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                </svg>
+                <span id="header-address-title" class="truncate">صفاری</span>
+                <svg class="w-4 h-4 theme-text" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                </svg>
+            </button>
+
+            <!-- آیکون سبد خرید (سمت چپ در RTL) -->
+            <button type="button" data-action="cart" class="p-2 rounded-full hover:bg-gray-100 card-tap" aria-label="سبد خرید">
+                <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- آدرس زیر هدر -->
+        <p id="header-address-detail" class="text-center text-xs text-gray-600 px-6 pb-3 truncate">
+            کاشان، زیدی، استاندارد، شهید اکرامی قبل از میدان
+        </p>
+
+        <!-- نوار جستجو -->
+        <div class="px-4 mb-4">
+            <div class="flex items-center bg-gray-100 rounded-full px-4 py-2.5 gap-2.5 border border-transparent focus-within:border-[var(--primary)] focus-within:bg-white transition">
+                <svg class="w-5 h-5 text-gray-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                </svg>
+                <input type="text" id="search-input" placeholder="جست‌وجو" autocomplete="off" aria-label="جست‌وجوی رستوران" class="bg-transparent w-full text-sm text-gray-700 placeholder-gray-500 focus:outline-none">
+            </div>
+        </div>
+
+        <!-- بنر ارسال همیشگی رایگان -->
+        <div class="px-4 mb-5">
+            <div class="promo-gradient border border-pink-100 rounded-2xl px-4 py-4 flex items-center justify-center gap-3 relative overflow-hidden card-tap cursor-pointer" role="button" tabindex="0" data-action="banner">
+                <!-- تزئین خط‌چین پس‌زمینه -->
+                <div class="absolute -left-3 -bottom-3 w-12 h-12 rounded-lg border-2 border-dashed border-teal-200/70 rotate-12"></div>
+                <div class="absolute left-12 -top-3 w-10 h-10 rounded-lg border-2 border-dashed border-pink-200/70 -rotate-12"></div>
+
+                <!-- آیکون بلندگو (مگافون) -->
+                <div class="shrink-0">
+                    <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <path d="M18 32L44 18V46L18 32Z" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M44 18C47 18 49 24.268 49 32C49 39.732 47 46 44 46" fill="var(--accent)" stroke="var(--primary)" stroke-width="3"/>
+                        <path d="M22 35L25 47H19L16 33" fill="var(--accent)" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M53 24L57 21M54 32H59M53 40L57 43" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- متن بنر -->
+                <span class="text-lg font-extrabold text-gray-800 tracking-tight">ارسال همیشگی رایگان</span>
+
+                <!-- آیکون ستاره/درخشش -->
+                <span class="text-xl leading-none">✨</span>
+            </div>
+        </div>
+
+        <!-- دسته‌بندی‌ها (۴ کارت در یک ردیف) — با کلیک، رستوران‌ها بر اساس دسته فیلتر می‌شوند -->
+        <div class="px-4 mb-5">
+            <div class="grid grid-cols-4 gap-3 text-center">
+                <!-- پیتزا -->
+                <div class="flex flex-col items-center gap-2 cursor-pointer card-tap" role="button" tabindex="0" data-action="category" data-category="pizza" aria-pressed="false">
+                    <div data-hook="box" class="w-full aspect-square bg-gray-50 rounded-2xl flex items-center justify-center border border-gray-100 text-4xl shadow-sm transition">
+                        🍕
+                    </div>
+                    <span data-hook="label" class="text-sm font-bold text-gray-800">پیتزا</span>
+                </div>
+                <!-- کباب -->
+                <div class="flex flex-col items-center gap-2 cursor-pointer card-tap" role="button" tabindex="0" data-action="category" data-category="kebab" aria-pressed="false">
+                    <div data-hook="box" class="w-full aspect-square bg-gray-50 rounded-2xl flex items-center justify-center border border-gray-100 text-4xl shadow-sm transition">
+                        🍢
+                    </div>
+                    <span data-hook="label" class="text-sm font-bold text-gray-800">کباب</span>
+                </div>
+                <!-- فست‌فود -->
+                <div class="flex flex-col items-center gap-2 cursor-pointer card-tap" role="button" tabindex="0" data-action="category" data-category="fastfood" aria-pressed="false">
+                    <div data-hook="box" class="w-full aspect-square bg-gray-50 rounded-2xl flex items-center justify-center border border-gray-100 text-4xl shadow-sm transition">
+                        🍔
+                    </div>
+                    <span data-hook="label" class="text-sm font-bold text-gray-800">فست‌فود</span>
+                </div>
+                <!-- ایرانی -->
+                <div class="flex flex-col items-center gap-2 cursor-pointer card-tap" role="button" tabindex="0" data-action="category" data-category="iranian" aria-pressed="false">
+                    <div data-hook="box" class="w-full aspect-square bg-gray-50 rounded-2xl flex items-center justify-center border border-gray-100 text-4xl shadow-sm transition">
+                        🍛
+                    </div>
+                    <span data-hook="label" class="text-sm font-bold text-gray-800">ایرانی</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- لیست کارت‌های رستوران (توسط app.js از Mock Data رندر می‌شود) -->
+        <div id="restaurant-list" class="px-4 flex flex-col gap-4">
+            <!-- قالب: کارت رستوران (بسته) -->
+            <div data-tpl="restaurant-closed" data-action="restaurant" role="button" tabindex="0" class="bg-white border border-gray-200/80 rounded-2xl p-3 flex items-center gap-3.5 shadow-sm card-tap cursor-pointer">
+                <!-- تصویر رستوران -->
+                <div class="w-28 h-28 rounded-xl overflow-hidden shrink-0 bg-gray-200">
+                    <img src="assets/img/dig-dolbar.jpg" alt="کترینگ دیگ و دلبر" data-f="img" class="w-full h-full object-cover grayscale">
+                </div>
+                <!-- اطلاعات رستوران -->
+                <div class="flex-1 min-w-0 flex flex-col justify-between h-24">
+                    <h3 class="text-base font-bold text-gray-900 truncate" data-f="name">کترینگ دیگ و دلبر ...</h3>
+                    <div class="flex items-center gap-1 text-sm text-gray-700 font-medium">
+                        <span class="text-gray-900">★</span>
+                        <span data-f="rating">۴</span>
+                        <span class="text-gray-500 text-xs" data-f="count">(+۱,۶۰۰)</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-gray-600">
+                        <span class="w-2.5 h-2.5 rounded-full theme-dot inline-block shrink-0"></span>
+                        <span class="font-medium text-gray-700" data-f="price">۴۲,۸۰۰ تومان</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-xs text-gray-500">
+                        <svg class="w-4 h-4 text-gray-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                        </svg>
+                        <span class="truncate" data-f="time">۳۰ دقیقه • ارسال رایگان</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قالب: کارت رستوران (باز) -->
+            <div data-tpl="restaurant-open" data-action="restaurant" role="button" tabindex="0" class="bg-white border border-gray-200/80 rounded-2xl p-3 flex items-center gap-3.5 shadow-sm card-tap cursor-pointer">
+                <!-- تصویر رستوران -->
+                <div class="w-28 h-28 rounded-xl overflow-hidden shrink-0 bg-amber-100">
+                    <img src="assets/img/faib.jpg" alt="فایب رژیدجس" data-f="img" class="w-full h-full object-cover">
+                </div>
+                <!-- اطلاعات رستوران -->
+                <div class="flex-1 min-w-0 flex flex-col justify-between h-24">
+                    <h3 class="text-base font-bold text-gray-900 truncate" data-f="name">فایب رژیدجس</h3>
+                    <div class="flex items-center gap-1 text-sm text-gray-700 font-medium">
+                        <span class="text-gray-900">★</span>
+                        <span data-f="rating">۴</span>
+                        <span class="text-gray-500 text-xs" data-f="count">(+۱,۶۰۰)</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-gray-600">
+                        <span class="w-2.5 h-2.5 rounded-full theme-dot inline-block shrink-0"></span>
+                        <span class="font-medium text-gray-700" data-f="price">۴۲,۸۰۰ تومان</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-xs text-gray-500">
+                        <svg class="w-4 h-4 text-gray-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                        </svg>
+                        <span class="truncate" data-f="time">۳۰ دقیقه • ارسال رایگان</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- حالت بدون نتیجه (جستجو یا فیلتر بدون رستوران) -->
+        <div id="restaurant-empty" class="px-4 hidden">
+            <div class="flex flex-col items-center text-center gap-3 py-10">
+                <div class="w-20 h-20 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-4xl shadow-sm">🍽️</div>
+                <h3 class="text-base font-bold text-gray-900">رستورانی پیدا نشد</h3>
+                <p id="restaurant-empty-hint" class="text-xs text-gray-500 leading-6">عبارت دیگری را امتحان کنید.</p>
+                <button type="button" data-action="reset-filters" class="mt-1 px-5 py-2.5 rounded-full text-sm font-semibold theme-bg-light border theme-border theme-text hover:opacity-90 card-tap transition">نمایش همه رستوران‌ها</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== صفحه ۲: سفارش‌ها (Orders) ==================== -->
+    <div id="screen-orders" class="screen">
+        <header class="px-4 pt-4 pb-3 border-b border-gray-100 flex items-center justify-between">
+            <h1 class="text-lg font-bold text-gray-900">سفارش‌های من</h1>
+            <span id="orders-active-count" class="text-xs font-semibold px-2.5 py-1 rounded-full theme-bg-light theme-text border theme-border">۱ سفارش فعال</span>
+        </header>
+
+        <div class="px-4 mt-4 flex flex-col gap-4">
+            <!-- کارت سفارش فعال (اطلاعات از State پر می‌شود) -->
+            <div id="active-order-card" class="bg-white border theme-border rounded-2xl p-4 shadow-sm">
+                <!-- هدر کارت -->
+                <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-12 h-12 rounded-xl overflow-hidden bg-gray-100 shrink-0">
+                            <img id="order-image" src="assets/img/dig-dolbar.jpg" alt="کترینگ دیگ و دلبر" class="w-full h-full object-cover">
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="text-sm font-bold text-gray-900 truncate" data-f="restaurantName">کترینگ دیگ و دلبر</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">کد سفارش: <span data-f="code">#۴۸۲۰۱</span></p>
+                        </div>
+                    </div>
+                    <span class="flex items-center gap-1.5 text-xs font-bold theme-text theme-bg-light px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">
+                        <span class="w-2 h-2 rounded-full theme-dot animate-pulse"></span>
+                        <span data-f="status">در حال آماده‌سازی</span>
+                    </span>
+                </div>
+
+                <!-- نوار پیشرفت وضعیت سفارش (۵ مرحله) -->
+                <div class="py-4">
+                    <div id="order-steps" class="flex items-center justify-between text-[11px] font-medium text-gray-500 mb-2">
+                        <span data-step="1" class="theme-text font-bold"><span class="step-full">ثبت سفارش</span><span class="step-short">ثبت</span></span>
+                        <span data-step="2" class="theme-text font-bold"><span class="step-full">تأیید رستوران</span><span class="step-short">تأیید</span></span>
+                        <span data-step="3" class="theme-text font-bold" aria-current="step"><span class="step-full">در حال آماده‌سازی</span><span class="step-short">آماده‌سازی</span></span>
+                        <span data-step="4"><span class="step-full">ارسال سفارش</span><span class="step-short">ارسال</span></span>
+                        <span data-step="5"><span class="step-full">تحویل داده شده</span><span class="step-short">تحویل</span></span>
+                    </div>
+                    <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden flex">
+                        <div id="order-progress" class="w-3/5 h-full theme-bg rounded-full transition-all duration-500"></div>
+                    </div>
+                    <p class="text-xs text-gray-600 mt-2.5">زمان تخمینی تحویل: <strong class="text-gray-900" data-f="eta">۲۵ تا ۳۵ دقیقه دیگر</strong></p>
+                </div>
+
+                <!-- اقلام سفارش -->
+                <div class="bg-gray-50 rounded-xl p-3 text-xs text-gray-700 flex flex-col gap-1.5">
+                    <div id="order-items" class="flex flex-col gap-1.5">
+                        <!-- قالب: ردیف آیتم سفارش -->
+                        <div data-tpl="order-item" class="flex justify-between">
+                            <span data-f="name">۱× چلو کباب کوبیده ویژه</span>
+                            <span class="font-semibold" data-f="price">۱۸۵,۰۰۰ تومان</span>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-200 my-1"></div>
+                    <div class="flex justify-between font-bold text-gray-900">
+                        <span data-f="totalLabel">مبلغ کل (ارسال رایگان)</span>
+                        <span class="theme-text" data-f="total">۲۱۰,۰۰۰ تومان</span>
+                    </div>
+                </div>
+
+                <!-- دکمه‌های عملیاتی -->
+                <div class="flex gap-2.5 mt-3.5">
+                    <button type="button" data-action="track-order" class="flex-1 py-2.5 rounded-xl text-xs font-bold border border-gray-200 text-gray-700 hover:bg-gray-50 card-tap">
+                        پیگیری سفارش
+                    </button>
+                    <button type="button" data-action="view-invoice" class="flex-1 py-2.5 rounded-xl text-xs font-bold theme-bg text-white hover:opacity-90 card-tap">
+                        مشاهده فاکتور
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== صفحه ۳: حساب من (Account) ==================== -->
+    <div id="screen-account" class="screen">
+        <!-- هدر بالا -->
+        <header class="px-4 pt-4 pb-2 flex items-center justify-start">
+            <button type="button" data-action="nav" data-page="home" class="p-2 rounded-full hover:bg-gray-100 card-tap" aria-label="بازگشت">
+                <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- کارت پروفایل -->
+        <div class="px-4 mt-2 mb-5">
+            <div class="profile-gradient rounded-2xl p-4 flex items-center justify-between border border-pink-100/70">
+                <!-- سمت راست: آواتار + نام + موبایل -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-sm border border-gray-100 shrink-0">
+                        <svg class="w-9 h-9 text-slate-300" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                        <span id="profile-display-name" class="text-base font-bold text-gray-900">علی محمدی</span>
+                        <span id="profile-phone" class="text-xs text-gray-500 mt-0.5 dir-ltr text-right">۰۹۹۱۹۷۷۲۰۲۳</span>
+                    </div>
+                </div>
+
+                <!-- سمت چپ: لینک اطلاعات کاربری -->
+                <button type="button" data-action="nav" data-page="userinfo" class="flex items-center gap-1 text-sm font-semibold text-gray-800 hover:opacity-75 transition card-tap py-2 px-1 shrink-0 whitespace-nowrap">
+                    <svg class="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125"/>
+                    </svg>
+                    <span>اطلاعات کاربری</span>
+                    <svg class="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- دو کارت دسترسی سریع (کیف پول و پشتیبانی) -->
+        <div class="px-4 mb-6">
+            <div class="grid grid-cols-2 gap-3.5 text-center">
+                <!-- تراکنش‌ها و کیف پول -->
+                <div class="flex flex-col items-center gap-2 cursor-pointer card-tap" role="button" tabindex="0" data-action="wallet">
+                    <div class="w-full h-16 bg-gray-100 hover:bg-gray-200/70 transition rounded-2xl flex items-center justify-center text-3xl">
+                        👛
+                    </div>
+                    <span class="text-sm font-semibold text-gray-800">تراکنش‌ها و کیف پول</span>
+                </div>
+
+                <!-- پشتیبانی -->
+                <div class="flex flex-col items-center gap-2 cursor-pointer card-tap" role="button" tabindex="0" data-action="support">
+                    <div class="w-full h-16 bg-gray-100 hover:bg-gray-200/70 transition rounded-2xl flex items-center justify-center text-3xl">
+                        🤖
+                    </div>
+                    <span class="text-sm font-semibold text-gray-800">پشتیبانی</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- خط جداکننده و آیتم نظرات من -->
+        <div class="border-t-8 border-gray-100/80">
+            <button type="button" data-action="reviews" class="w-full px-4 py-4 flex items-center justify-between hover:bg-gray-50 transition border-b border-gray-100">
+                <div class="flex items-center gap-3">
+                    <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/>
+                    </svg>
+                    <span class="text-base font-bold text-gray-800">نظرات من</span>
+                </div>
+                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== صفحه ۴: اطلاعات کاربری (User Info) ==================== -->
+    <div id="screen-userinfo" class="screen">
+        <!-- هدر بالا -->
+        <header class="px-4 pt-4 pb-4 flex items-center gap-3">
+            <button type="button" data-action="nav" data-page="account" class="p-2 -mr-2 rounded-full hover:bg-gray-100 card-tap" aria-label="بازگشت">
+                <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                </svg>
+            </button>
+            <h1 class="text-lg font-bold text-gray-900">اطلاعات کاربری</h1>
+        </header>
+
+        <!-- فرم اطلاعات کاربری -->
+        <form id="user-info-form" novalidate class="px-4 flex flex-col gap-4 mt-2">
+            <!-- فیلد نام -->
+            <div class="border border-gray-200 rounded-2xl px-4 py-2.5 focus-within:border-[var(--primary)] transition">
+                <label for="input-firstname" class="block text-xs text-gray-500 mb-1">نام</label>
+                <input id="input-firstname" type="text" value="علی" autocomplete="given-name" class="w-full text-base font-medium text-gray-900 focus:outline-none bg-transparent">
+            </div>
+
+            <!-- فیلد نام خانوادگی -->
+            <div class="border border-gray-200 rounded-2xl px-4 py-2.5 focus-within:border-[var(--primary)] transition">
+                <label for="input-lastname" class="block text-xs text-gray-500 mb-1">نام خانوادگی</label>
+                <input id="input-lastname" type="text" value="محمدی" autocomplete="family-name" class="w-full text-base font-medium text-gray-900 focus:outline-none bg-transparent">
+            </div>
+
+            <!-- فیلد شماره موبایل (غیرفعال) -->
+            <div>
+                <div class="border border-gray-200 bg-gray-100 rounded-2xl px-4 py-2.5">
+                    <label for="input-phone" class="block text-xs text-gray-500 mb-1">شماره موبایل</label>
+                    <input id="input-phone" type="text" value="۰۹۹۱۹۷۷۲۰۲۳" disabled class="w-full text-base font-medium text-gray-600 bg-transparent cursor-not-allowed focus:outline-none">
+                </div>
+                <p class="text-xs text-gray-500 mt-2 pr-1">امکان تغییر شماره موبایل وجود ندارد.</p>
+            </div>
+
+            <!-- دکمه ذخیره تغییرات -->
+            <button id="btn-save" type="submit" disabled class="w-full mt-4 py-3.5 rounded-full text-base font-semibold bg-gray-100 text-gray-400 cursor-not-allowed transition card-tap">
+                ذخیره تغییرات
+            </button>
+        </form>
+    </div>
+
+    </div><!-- /app-viewport -->
+
+    <!-- ==================== نوار ناوبری پایین (شناور) ==================== -->
+    <nav id="bottom-nav" aria-label="ناوبری اصلی" class="fixed lg:absolute bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] bg-white rounded-full bottom-nav-shadow border border-gray-100 px-3 py-1.5 flex items-center justify-around z-40">
+        <!-- تب خانه -->
+        <button type="button" id="nav-home" data-action="nav" data-page="home" aria-current="page" class="flex-1 flex flex-col items-center justify-center py-1.5 px-2 rounded-full transition theme-bg-light theme-text">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"/>
+                <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"/>
+            </svg>
+            <span class="text-xs font-bold mt-0.5">خانه</span>
+        </button>
+
+        <!-- تب سفارش‌ها -->
+        <button type="button" id="nav-orders" data-action="nav" data-page="orders" class="flex-1 flex flex-col items-center justify-center py-1.5 px-2 rounded-full transition text-gray-500 hover:text-gray-800 relative">
+            <!-- نشانگر سفارش فعال -->
+            <span id="nav-orders-dot" class="absolute top-1 left-7 w-2 h-2 rounded-full theme-dot"></span>
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+            </svg>
+            <span class="text-xs font-medium mt-0.5">سفارش‌ها</span>
+        </button>
+
+        <!-- تب حساب من -->
+        <button type="button" id="nav-account" data-action="nav" data-page="account" class="flex-1 flex flex-col items-center justify-center py-1.5 px-2 rounded-full transition text-gray-500 hover:text-gray-800 relative">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span class="text-xs font-medium mt-0.5">حساب من</span>
+        </button>
+    </nav>
+
+    <!-- ==================== باتم‌شیت انتخاب و ذخیره آدرس ==================== -->
+    <div id="address-sheet" class="bottom-sheet-backdrop fixed lg:absolute inset-0 bg-black/40 z-50 flex items-end justify-center">
+        <div id="address-sheet-panel" class="bottom-sheet-panel bg-white w-full max-w-[430px] rounded-t-3xl p-5 pb-7 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="address-sheet-title" tabindex="-1">
+            <div class="w-12 h-1.5 bg-gray-200 rounded-full mx-auto mb-4"></div>
+            <div class="flex items-center justify-between mb-4">
+                <h2 id="address-sheet-title" class="text-base font-bold text-gray-900">انتخاب یا ویرایش آدرس</h2>
+                <button type="button" id="address-sheet-close" data-action="close-address-sheet" class="text-gray-400 hover:text-gray-600 p-1" aria-label="بستن">✕</button>
+            </div>
+
+            <!-- لیست آدرس‌های ذخیره‌شده (از State رندر می‌شود) -->
+            <div class="flex flex-col gap-2.5 mb-4" id="saved-addresses-list">
+                <!-- قالب: ردیف آدرس انتخاب‌شده -->
+                <div data-tpl="address-selected" class="w-full text-right p-3 rounded-2xl border theme-border theme-bg-light flex items-start gap-2.5 transition">
+                    <button type="button" data-action="select-address" aria-pressed="true" class="flex flex-1 min-w-0 items-start gap-2.5 text-right">
+                        <span class="text-lg" data-f="icon">📍</span>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-sm font-bold text-gray-900" data-f="title">صفاری</div>
+                            <div class="text-xs text-gray-600 truncate mt-0.5" data-f="detail">کاشان، زیدی، استاندارد، شهید اکرامی قبل از میدان</div>
+                        </div>
+                    </button>
+                    <button type="button" data-action="delete-address" class="shrink-0 self-center p-2 -me-2 rounded-full text-gray-400 hover:text-gray-700 transition" aria-label="حذف آدرس">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- قالب: ردیف آدرس انتخاب‌نشده -->
+                <div data-tpl="address-unselected" class="w-full text-right p-3 rounded-2xl border border-gray-200 hover:bg-gray-50 flex items-start gap-2.5 transition">
+                    <button type="button" data-action="select-address" aria-pressed="false" class="flex flex-1 min-w-0 items-start gap-2.5 text-right">
+                        <span class="text-lg" data-f="icon">🏢</span>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-sm font-bold text-gray-900" data-f="title">محل کار</div>
+                            <div class="text-xs text-gray-600 truncate mt-0.5" data-f="detail">کاشان، خیابان رجایی، مجتمع تجاری پارس، طبقه ۳</div>
+                        </div>
+                    </button>
+                    <button type="button" data-action="delete-address" class="shrink-0 self-center p-2 -me-2 rounded-full text-gray-400 hover:text-gray-700 transition" aria-label="حذف آدرس">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- فرم وارد کردن آدرس دلخواه -->
+            <form id="address-form" novalidate class="border-t border-gray-100 pt-4">
+                <label for="new-addr-title" class="block text-xs font-semibold text-gray-600 mb-1.5">عنوان آدرس جدید (مثلاً خانه، دانشگاه)</label>
+                <input id="new-addr-title" type="text" placeholder="عنوان آدرس..." autocomplete="off" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm mb-2.5 focus:outline-none focus:border-[var(--primary)]">
+                <label for="new-addr-detail" class="block text-xs font-semibold text-gray-600 mb-1.5">آدرس دقیق</label>
+                <input id="new-addr-detail" type="text" placeholder="خیابان، کوچه، پلاک..." autocomplete="off" class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm mb-3.5 focus:outline-none focus:border-[var(--primary)]">
+                <button type="submit" class="w-full py-3 rounded-full theme-bg text-white text-sm font-bold shadow-md hover:opacity-90 card-tap">
+                    ذخیره و انتخاب آدرس
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- پیام اعلان (جایگزین alert) -->
+    <div id="toast" role="status" aria-live="polite" class="fixed lg:absolute top-6 left-1/2 -translate-x-1/2 max-w-[calc(100%-32px)] bg-gray-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-[60]">
+    </div>
+
+        </div><!-- /app-shell -->
+    </div><!-- /device-screen -->
+</div><!-- /device -->
+
+</body>
+</html>
