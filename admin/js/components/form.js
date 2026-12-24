@@ -25,6 +25,7 @@
             if (o.step !== undefined && o.step !== null) list.push('step="' + o.step + '"');
             if (o.disabled) list.push('disabled');
             if (o.autofocus) list.push('autofocus');
+            if (o.ariaLabel) list.push('aria-label="' + U.esc(o.ariaLabel) + '"');
             return list.join(' ');
         }
 
@@ -156,14 +157,13 @@
         /**
          * اعتبارسنجی فرم.
          * rules: { fieldName: [rule, ...] } — هر rule: value => پیام خطا یا رشته‌ی خالی
-         * خروجی: { ok, values, first }
+         * خروجی: { ok, values, first } — values شامل همه‌ی فیلدهای نام‌دار فرم است، نه فقط فیلدهای دارای قانون
          */
         function validate(root, rules) {
-            const result = { ok: true, values: {}, first: null };
+            const result = { ok: true, values: values(root), first: null };
             Object.keys(rules).forEach(name => {
                 const fields = Array.from(root.querySelectorAll('[name="' + name + '"]'));
-                const value = readValue(root, name);
-                result.values[name] = value;
+                const value = result.values[name];
                 fields.forEach(clearError);
                 const list = rules[name] || [];
                 for (let i = 0; i < list.length; i++) {

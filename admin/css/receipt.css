@@ -54,6 +54,8 @@
 .rc-tot { display: flex; justify-content: space-between; gap: 2mm; padding: 0.5mm 0; break-inside: avoid; page-break-inside: avoid; }
 .rc-tot b { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rc-grand { font-size: 1.4em; font-weight: 800; border-top: 1px dashed #000; padding-top: 1.5mm; margin-top: 1mm; }
+.rc-grand span { white-space: nowrap; }
+.rc--58 .rc-grand { font-size: 1.2em; }
 .rc-foot { text-align: center; margin-top: 2mm; break-inside: avoid; page-break-inside: avoid; }
 
 /* ---------- چاپ ---------- */

@@ -137,11 +137,13 @@
             overlayRoot.appendChild(wrap);
             stack.push(entry);
             syncLock();
-            requestAnimationFrame(() => {
-                wrap.classList.add('open');
-                const target = panel.querySelector('[autofocus]') || focusables(panel)[0] || panel;
-                target.focus({ preventScroll: true });
-            });
+            // کلاس باز شدن بعد از یک reflow اجباری اعمال می‌شود تا انیمیشن اجرا شود؛
+            // بدون requestAnimationFrame تا پنجره در تبِ پس‌زمینه هم بی‌درنگ باز شود
+            void wrap.offsetWidth;
+            wrap.classList.add('open');
+            // فوکوس اولیه روی خودِ پنل (بدون حلقه‌ی فوکوس روی دکمه) مگر فیلدی با autofocus موجود باشد
+            const target = panel.querySelector('[autofocus]') || panel;
+            target.focus({ preventScroll: true });
             return { root: panel, wrap: wrap, close: entry.close };
         }
 
@@ -243,7 +245,8 @@
                 node.classList.toggle('below', !above);
             };
             place();
-            requestAnimationFrame(() => node.classList.add('open'));
+            void node.offsetWidth;
+            node.classList.add('open');
 
             if (!(opts && opts.sticky)) {
                 node.addEventListener('click', () => closePops());

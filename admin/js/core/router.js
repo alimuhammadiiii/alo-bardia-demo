@@ -79,10 +79,12 @@
                 let allowed = true;
                 try { allowed = await current.page.beforeLeave(); } catch (error) { console.error('[beforeLeave]', error); }
                 if (allowed === false) {
-                    // نشانی به مسیر قبلی برمی‌گردد و صفحه بدون تغییر می‌ماند
-                    if (history.length > 1) history.forward();
-                    else history.replaceState(null, '', current.hash);
-                    setTimeout(() => { if (location.hash !== current.hash) history.replaceState(null, '', current.hash); }, 250);
+                    // نشانی به مسیر قبلی برمی‌گردد و صفحه بدون تغییر می‌ماند.
+                    // اگر کاربر با دکمه‌ی بازگشت مرورگر آمده باشد جلو می‌رویم؛ وگرنه (ناوبری درون برنامه) عقب.
+                    const type = window.navigation && navigation.activation ? navigation.activation.navigationType : 'push';
+                    if (type === 'traverse') history.forward();
+                    else if (history.length > 1) history.back();
+                    setTimeout(() => { if (location.hash !== current.hash) history.replaceState(null, '', current.hash); }, 350);
                     return;
                 }
             }
@@ -123,12 +125,16 @@
 
         /* ---------- رویدادهای سراسری ---------- */
 
-        function lookup(name) {
-            if (actions[name]) return actions[name];
-            if (current && current.page.actions && current.page.actions[name]) return current.page.actions[name];
-            if (MA.layout.actions[name]) return MA.layout.actions[name];
-            if (MA.receipt && MA.receipt.actions[name]) return MA.receipt.actions[name];
-            if (MA.ui.actions[name]) return MA.ui.actions[name];
+        /** پیدا کردن اکشن: اول اکشن‌های خودِ مسیریاب، بعد صفحه، پوسته، فیش و رابط کاربری.
+         *  کلیدها می‌توانند camelCase یا kebab-case باشند. */
+        function lookup(name, raw) {
+            const tables = [actions, current && current.page.actions, MA.layout && MA.layout.actions, MA.receipt && MA.receipt.actions, MA.ui && MA.ui.actions];
+            for (let i = 0; i < tables.length; i++) {
+                const table = tables[i];
+                if (!table) continue;
+                if (table[name]) return table[name];
+                if (raw && table[raw]) return table[raw];
+            }
             return null;
         }
 
@@ -136,7 +142,8 @@
             const target = event.target instanceof Element ? event.target : null;
             const trigger = target ? target.closest('[data-action]') : null;
             if (!trigger || trigger.disabled) return;
-            const handler = lookup(toCamel(trigger.dataset.action));
+            const raw = trigger.dataset.action;
+            const handler = lookup(toCamel(raw), raw);
             if (!handler) return;
             if (trigger.tagName === 'A' && !trigger.getAttribute('href')) event.preventDefault();
             handler(trigger, event);

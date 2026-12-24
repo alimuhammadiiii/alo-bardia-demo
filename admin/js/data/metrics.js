@@ -136,9 +136,11 @@
         /**
          * سطور فروش بر اساس بازه.
          * mode: hour | day | week | month — هر سطر: { key, label, ts, orders, gross, commission }
+         * با itemFilter فقط درآمد اقلام منطبق (مثلاً یک دسته) در هر سطر حساب می‌شود.
          */
-        function breakdown(orders, mode, r, rate) {
+        function breakdown(orders, mode, r, rate, itemFilter) {
             rate = rate || 0;
+            const amount = order => (itemFilter ? U.sum(order.items.filter(itemFilter), item => item.total) : order.total);
             const rows = [];
             const index = {};
             const now = Date.now();
@@ -180,7 +182,7 @@
                 const row = index[key];
                 if (!row) return;
                 row.orders++;
-                row.gross += order.total;
+                row.gross += amount(order);
             });
             rows.forEach(row => { row.commission = row.gross * rate; });
             return rows;

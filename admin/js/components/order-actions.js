@@ -92,7 +92,7 @@
         function buttons(order, opts) {
             opts = opts || {};
             return S.actions(order).map(action =>
-                '<button type="button" class="btn ' + (action.kind === 'danger' ? 'btn-danger-ghost' : 'btn-primary') + (opts.small ? ' btn-sm' : '') + '" ' +
+                '<button type="button" class="btn ' + (action.kind === 'danger' ? 'btn-danger-ghost' : 'btn-primary') + (opts.small ? ' btn-sm' : '') + (opts.block ? ' btn-block' : '') + '" ' +
                 'data-action="' + action.act + '" data-id="' + U.esc(order.id) + '">' +
                 MA.icons.icon(ACTION_ICON[action.act] || 'check') +
                 '<span>' + action.label + '</span></button>'

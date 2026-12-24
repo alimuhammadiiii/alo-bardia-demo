@@ -360,7 +360,7 @@
 .kpi-icon.teal { background: var(--teal-light); color: var(--teal-text); }
 .kpi-value { font-size: 21px; font-weight: 800; line-height: 1.45; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .kpi-value-long { font-size: 17px; }
-.kpi-line { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.kpi-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; min-width: 0; }
 .kpi-unit { font-size: 12px; font-weight: 500; color: var(--text-3); white-space: nowrap; }
 @media (max-width: 479.98px) {
     .kpi-value { font-size: 19px; }
@@ -455,3 +455,50 @@
 .shortcut span { font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.5; }
 
 .img-tile-fallback { object-fit: contain; }
+
+/* عناصر با ویژگی hidden همیشه پنهان می‌مانند (حتی با display اجباری کامپوننت) */
+[hidden] { display: none !important; }
+
+/* کارت انتخاب نقش */
+.role-card { display: block; position: relative; border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; cursor: pointer; transition: border-color .15s, background .15s; }
+.role-card + .role-card { margin-top: 8px; }
+.role-card input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.role-card b { display: block; font-size: 13.5px; }
+.role-card small { display: block; font-size: 12px; color: var(--text-3); line-height: 1.8; margin-top: 2px; }
+.role-card:has(input:checked) { border-color: var(--primary); background: var(--primary-light); }
+.role-card:has(input:checked) b { color: var(--primary); }
+.role-card:has(input:focus-visible) { box-shadow: var(--focus); }
+
+/* نوار ذخیره‌ی چسبان فرم‌ها */
+.sticky-save {
+    position: sticky;
+    bottom: calc(var(--mnav-h) + env(safe-area-inset-bottom) + 12px);
+    z-index: 20;
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: 10px 12px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.sticky-save .btn-primary { flex: 1 1 auto; }
+@media (min-width: 768px) {
+    .sticky-save { bottom: 16px; }
+    .sticky-save .btn-primary { flex: 0 0 auto; }
+}
+
+/* جابه‌جایی دسته‌بندی با کشیدن */
+.table tbody tr[draggable="true"] { cursor: grab; }
+.table tbody tr.dragging { opacity: .45; }
+.table tbody tr.drop-target > td { border-top: 2px solid var(--primary); }
+.table tbody tr.row-error > td { background: var(--danger-light); }
+
+/* کاشی بارگذاری تصویر در گالری */
+.gallery-item.upload { border: 2px dashed var(--border-strong); color: var(--text-3); place-items: center; display: grid; }
+.gallery-item.upload:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+.gallery-item.upload .ico { position: static; width: 24px; height: 24px; background: none; color: inherit; padding: 0; }
