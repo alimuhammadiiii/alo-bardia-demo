@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="emerald" data-auth="0" data-nav-open="0">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت فروشگاه</title>
+    <meta name="description" content="پنل مدیریت فروشنده‌ی دموی سفارش غذا: مدیریت سفارش‌ها، منو، شعب، گزارش‌های فروش و چاپ فیش مشتری">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#059669">
+    <!-- Tailwind CSS (Play CDN؛ فقط برای ابزارهای چیدمان) — همان کتابخانه‌ی اپلیکیشن مشتری -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] } } } };
+    </script>
+    <!-- فونت وزیرمتن -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- استایل‌های پنل: پوسته، کامپوننت‌ها، لایه‌های تعاملی و فیش -->
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/overlays.css">
+    <link rel="stylesheet" href="css/receipt.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍲</text></svg>">
+</head>
+<body class="app-body">
+
+    <div class="app">
+        <!-- پس‌زمینه‌ی تیره‌ی منوی موبایل و تبلت -->
+        <button type="button" class="scrim" id="scrim" data-action="close-nav" aria-label="بستن منو" tabindex="-1"></button>
+
+        <!-- سایدبار: ثابت در دسکتاپ، نوار آیکونی در تبلت، Drawer در موبایل -->
+        <aside class="sidebar" id="sidebar" aria-label="ناوبری اصلی"></aside>
+
+        <div class="min-w-0">
+            <header class="topbar" id="topbar"></header>
+            <main class="content" id="view" tabindex="-1">
+                <div class="page" aria-busy="true">
+                    <div class="skel" style="height:28px;width:220px;margin-bottom:20px"></div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+                        <div class="skel" style="height:112px"></div><div class="skel" style="height:112px"></div>
+                        <div class="skel" style="height:112px"></div><div class="skel" style="height:112px"></div>
+                        <div class="skel" style="height:112px"></div><div class="skel" style="height:112px"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- ناوبری پایین موبایل -->
+        <nav class="mnav" id="mnav" aria-label="ناوبری موبایل"></nav>
+    </div>
+
+    <!-- میزبان Modal / Drawer / Sheet -->
+    <div id="overlay-root"></div>
+    <!-- اعلان‌ها -->
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+    <!-- میزبان چاپ فیش: فقط هنگام چاپ دیده می‌شود (receipt.css) -->
+    <div id="receipt-print-root" aria-hidden="true"></div>
+    <style id="receipt-page-size"></style>
+
+    <!-- اسکریپت‌های پنل؛ به ترتیب وابستگی بارگذاری می‌شوند (بدون build و سازگار با file://) -->
+    <script src="js/config.js" defer></script>
+    <script src="js/core/utils.js" defer></script>
+    <script src="js/core/icons.js" defer></script>
+    <script src="js/data/order-status.js" defer></script>
+    <script src="js/data/catalog.js" defer></script>
+    <script src="js/data/seed.js" defer></script>
+    <script src="js/data/metrics.js" defer></script>
+    <script src="js/core/store.js" defer></script>
+    <script src="js/core/router.js" defer></script>
+    <script src="js/core/ui.js" defer></script>
+    <script src="js/components/form.js" defer></script>
+    <script src="js/components/data-list.js" defer></script>
+    <script src="js/components/order-actions.js" defer></script>
+    <script src="js/components/receipt.js" defer></script>
+    <script src="js/components/layout.js" defer></script>
+    <script src="js/pages/login.js" defer></script>
+    <script src="js/pages/dashboard.js" defer></script>
+    <script src="js/pages/orders.js" defer></script>
+    <script src="js/pages/order-detail.js" defer></script>
+    <script src="js/pages/menu.js" defer></script>
+    <script src="js/pages/product-edit.js" defer></script>
+    <script src="js/pages/branches.js" defer></script>
+    <script src="js/pages/hours.js" defer></script>
+    <script src="js/pages/delivery.js" defer></script>
+    <script src="js/pages/reviews.js" defer></script>
+    <script src="js/pages/reports.js" defer></script>
+    <script src="js/pages/staff.js" defer></script>
+    <script src="js/pages/profile.js" defer></script>
+    <script src="js/pages/print-settings.js" defer></script>
+    <script src="js/main.js" defer></script>
+</body>
+</html>
