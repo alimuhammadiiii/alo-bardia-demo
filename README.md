@@ -5,7 +5,7 @@
 **دموی تعاملی و موبایل‌فرانت اپلیکیشن سفارش غذا** با HTML5، Tailwind CSS و Vanilla JavaScript؛ بدون Backend، بدون مرحله بیلد و بدون نصب پکیج. تمام داده‌ها Mock هستند و اطلاعات دائمی در `localStorage` ذخیره می‌شوند.
 
 <!-- پس از انتشار روی GitHub Pages، آدرس واقعی را جایگزین کنید -->
-🌐 **نسخه آنلاین:** `https://<username>.github.io/<repo>/`
+🌐 **نسخه آنلاین:** `https://<username>.github.io/alo-bardia-demo/`
 
 ## 📸 تصاویر
 
@@ -90,13 +90,13 @@ python -m http.server 8765
 <div dir="ltr" align="left">
 
 ```bash
-git remote add origin https://github.com/<username>/<repo>.git
+git remote add origin https://github.com/<username>/alo-bardia-demo.git
 git push -u origin main
 ```
 
 </div>
 
-۳. تمام! چند لحظه بعد سایت در `https://<username>.github.io/<repo>/` در دسترس است. وضعیت انتشار را در تب **Actions** و آدرس نهایی را در **Settings › Pages** ببینید.
+۳. تمام! چند لحظه بعد سایت در `https://<username>.github.io/alo-bardia-demo/` در دسترس است. وضعیت انتشار را در تب **Actions** و آدرس نهایی را در **Settings › Pages** ببینید.
 
 > ریپو باید **Public** باشد؛ GitHub Pages برای ریپوی خصوصی فقط در پلن‌های Pro و Team در دسترس است.
 
@@ -116,6 +116,7 @@ git push -u origin main
 ├── index.html
 ├── styles.css
 ├── app.js
+├── LICENSE
 ├── assets/
 │   └── img/
 ├── docs/
@@ -135,6 +136,7 @@ git push -u origin main
 | `assets/img/` | عکس رستوران‌ها و تصویر جایگزین |
 | `docs/screenshots/` | تصاویر همین README |
 | `.github/workflows/pages.yml` | انتشار خودکار روی GitHub Pages |
+| `LICENSE` | لایسنس MIT برای کد پروژه |
 
 ## 🧠 نحوه کار کد
 
@@ -183,6 +185,8 @@ git push -u origin main
 
 ## 📄 لایسنس
 
-برای کد این پروژه لایسنس تعیین نشده است. تصاویر تابع لایسنس‌های جدول بالا هستند.
+کد این پروژه تحت لایسنس **MIT** منتشر شده است؛ متن کامل در فایل [LICENSE](LICENSE) آمده است.
+
+تصاویر پوشه `assets/img` از این لایسنس مستثنا هستند و تابع لایسنس‌های جدول بالا (‏CC BY، CC BY-SA و CC0) هستند.
 
 </div>

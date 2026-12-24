@@ -1,22 +1,22 @@
-# انتشار خودکار پروژه روی GitHub Pages
-# با هر push به شاخه main اجرا می‌شود. این پروژه بیلد ندارد؛ فایل‌ها همان‌طور که هستند منتشر می‌شوند.
-# GitHub Pages با اولین اجرای موفق، خودکار برای ریپو فعال می‌شود.
+# Automatic deployment of this project to GitHub Pages.
+# Runs on every push to the main branch. This project has no build step: the files are published as they are.
+# GitHub Pages is enabled automatically on the first successful run.
 
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
-  # اجازه اجرای دستی از تب Actions
+  # Allow manual runs from the Actions tab
   workflow_dispatch:
 
-# مجوزهای لازم برای انتشار روی Pages
+# Permissions required to publish to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# هم‌زمانی فقط یک انتشار؛ اجرای در جریان لغو نمی‌شود
+# Only one deployment at a time; a deployment in progress is never cancelled
 concurrency:
   group: pages
   cancel-in-progress: false

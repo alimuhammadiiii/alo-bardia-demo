@@ -1,7 +1,7 @@
-# پایان خط یکدست در همه سیستم‌عامل‌ها (LF در ریپو و در working tree)
+# Consistent line endings on every platform (LF in the repository and in the working tree)
 * text=auto eol=lf
 
-# فایل‌های باینری
+# Binary files
 *.png binary
 *.jpg binary
 *.jpeg binary
